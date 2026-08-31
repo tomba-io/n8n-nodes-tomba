@@ -36,7 +36,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 ### Company
 
-- **[Search Companies](https://developer.tomba.io/#reveal-search)** - Search for companies using natural language queries or structured filters (location, industry, size, technologies, and more)
+- **[Search Companies](https://docs.tomba.io/api/reveal)** - Search for companies using natural language queries or structured filters (location, industry, size, technologies, and more)
 
 ### Domain
 
