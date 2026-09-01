@@ -68,7 +68,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 ### Custom API Call
 
-Make any authenticated HTTP request directly to the [Tomba API](https://developer.tomba.io/) — useful for endpoints not yet covered by a dedicated operation. Tomba credentials (API Key & Secret) are automatically injected into every request.
+Make any authenticated HTTP request directly to the [Tomba API](https://docs.tomba.io/) — useful for endpoints not yet covered by a dedicated operation. Tomba credentials (API Key & Secret) are automatically injected into every request.
 
 ## Credentials
 

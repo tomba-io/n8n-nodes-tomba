@@ -12,7 +12,7 @@ export class TombaApi implements ICredentialType {
 	icon: Icon = { light: 'file:../icons/tomba.svg', dark: 'file:../icons/tomba.dark.svg' };
 	httpRequestNode = {
 		name: 'Tomba API',
-		docsUrl: 'https://developer.tomba.io',
+		docsUrl: 'https://docs.tomba.io',
 		apiBaseUrl: 'https://api.tomba.io/v1',
 	};
 
