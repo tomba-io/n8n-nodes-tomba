@@ -1570,7 +1570,7 @@ export class Tomba implements INodeType {
 					responseData = await tombaApiRequest.call(this, 'GET', `/email-verifier`, {}, qs);
 					responseData = responseData.data;
 				}
-				// https://docs.tomba.io/api/~endpoints#email-sources
+				// hthttps://docs.tomba.io/api/email#email-sources
 				if (operation === 'emailSources') {
 					const email = this.getNodeParameter('email', i) as string;
 					qs.email = email;
@@ -1584,7 +1584,7 @@ export class Tomba implements INodeType {
 					responseData = await tombaApiRequest.call(this, 'GET', '/email-count/', {}, qs);
 					responseData = responseData.data;
 				}
-				// https://docs.tomba.io/api/~endpoints#domain-status
+				// https://docs.tomba.io/api/domain#domain-status
 				if (operation === 'DomainStatus') {
 					const domain = this.getNodeParameter('domain', i) as string;
 					qs.domain = domain;
@@ -1669,14 +1669,14 @@ export class Tomba implements INodeType {
 					responseData = await tombaApiRequest.call(this, 'GET', '/phone-validator', {}, qs);
 					responseData = responseData.data;
 				}
-				// https://docs.tomba.io/api/~endpoints#similar
+				// https://docs.tomba.io/api/domain#similar
 				if (operation === 'similar') {
 					const domain = this.getNodeParameter('domain', i) as string;
 					qs.domain = domain;
 					responseData = await tombaApiRequest.call(this, 'GET', '/similar', {}, qs);
 					responseData = responseData.data;
 				}
-				// https://docs.tomba.io/api/~endpoints#technology
+				// https://docs.tomba.io/api/domain#technology
 				if (operation === 'technology') {
 					const domain = this.getNodeParameter('domain', i) as string;
 					qs.domain = domain;

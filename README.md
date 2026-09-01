@@ -42,10 +42,10 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 - **[Autocomplete](https://docs.tomba.io/api/domain-suggestions#get-domain-suggestions)** - Find company names and retrieve logo and domain information
 - **[Domain Search](https://docs.tomba.io/api/finder#domain-search)** - Get every email address found on the internet using a given domain name, with sources
-- **[Domain Status](https://docs.tomba.io/api/~endpoints#domain-status)** - Find domain status if is webmail or disposable
+- **[Domain Status](https://docs.tomba.io/api/domain#domain-status)** - Find domain status if is webmail or disposable
 - **[Location](https://docs.tomba.io/api/finder#location)** - Get employees location based on the domain name
-- **[Similar](https://docs.tomba.io/api/~endpoints#similar)** - Retrieve similar domains based on a specific domain
-- **[Technology](https://docs.tomba.io/api/~endpoints#technology)** - Retrieve the technologies used by a specific domain
+- **[Similar](https://docs.tomba.io/api/domain#similar)** - Retrieve similar domains based on a specific domain
+- **[Technology](https://docs.tomba.io/api/domain#technology)** - Retrieve the technologies used by a specific domain
 
 ### Email
 
@@ -53,7 +53,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 - **[Email Enrichment](https://docs.tomba.io/api/finder#email-enrichment)** - Look up person and company data based on an email
 - **[Email Finder](https://docs.tomba.io/api/finder#email-finder)** - Generate or retrieve the most likely email address from a domain name, a first name and a last name
 - **[Email Format](https://docs.tomba.io/api/finder#email-format)** - Retrieve the email format patterns used by a specific domain
-- **[Email Sources](https://docs.tomba.io/api/~endpoints#email-sources)** - Find email address source somewhere on the web
+- **[Email Sources](hthttps://docs.tomba.io/api/email#email-sources)** - Find email address source somewhere on the web
 - **[Email Verifier](https://docs.tomba.io/api/verifier#email-verifier)** - Verify the deliverability of an email address
 
 ### Finder
