@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-base.tomba",
+	"node": "n8n-nodes-tomba.tomba",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Sales"],

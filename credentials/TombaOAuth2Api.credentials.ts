@@ -10,14 +10,14 @@ export class TombaOAuth2Api implements ICredentialType {
 		{
 			displayName: 'Client ID',
 			name: 'clientId',
-			type: 'hidden',
-			default: 'n8n',
+			type: 'string',
+			default: '',
 		},
 		{
 			displayName: 'Client Secret',
 			name: 'clientSecret',
-			type: 'hidden',
-			default: '63c8f16298f3f8fb4db61e486899d235b4442b8cffd7bf2cc4a4b0e8db3d811b',
+			type: 'string',
+			default: '',
 			typeOptions: { password: true },
 		},
 		{

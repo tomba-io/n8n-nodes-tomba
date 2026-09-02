@@ -7,7 +7,7 @@ import type {
 	IHttpRequestOptions,
 	JsonObject,
 } from 'n8n-workflow';
-import { NodeApiError, NodeOperationError, sleep } from 'n8n-workflow';
+import { NodeApiError, sleep } from 'n8n-workflow';
 
 export async function tombaApiRequest(
 	this: IHookFunctions | IExecuteFunctions | ILoadOptionsFunctions,
@@ -18,59 +18,53 @@ export async function tombaApiRequest(
 	uri?: string,
 	option: IDataObject = {},
 ): Promise<IDataObject> {
-	const headers: IDataObject = {
-		Accept: 'application/json',
-		'Content-Type': 'application/json',
-	};
-
-	// Detect auth type and set headers
+	const url = uri || `https://api.tomba.io/v1${resource}`;
 	const authentication = (this as IExecuteFunctions).getNodeParameter?.('authentication', 0, 'apiKey') as string;
+	const credentialName = authentication === 'oAuth2' ? 'tombaOAuth2Api' : 'tombaApi';
 
-	if (authentication === 'oAuth2') {
-		const credentials = await this.getCredentials('tombaOAuth2Api');
-		if (!credentials) {
-			throw new NodeOperationError(this.getNode(), 'No OAuth2 credentials returned!');
-		}
-		headers['Authorization'] = `Bearer ${credentials.oauthTokenData && (credentials.oauthTokenData as IDataObject).access_token}`;
-	} else {
-		const credentials = await this.getCredentials('tombaApi');
-		if (!credentials) {
-			throw new NodeOperationError(this.getNode(), 'No API credentials returned!');
-		}
-		headers['X-Tomba-Key'] = credentials.apiKey;
-		headers['X-Tomba-Secret'] = credentials.secretKey;
-	}
-
-	let options: IHttpRequestOptions = {
-		headers,
+	const requestOptions: IHttpRequestOptions = {
 		method,
 		qs,
 		body,
-		url: uri || `https://api.tomba.io/v1${resource}`,
+		url,
 		json: true,
 		timeout: 120000,
+		...option,
 	};
-	options = Object.assign({}, options, option);
-	if (Object.keys(options.body as IDataObject).length === 0) {
-		delete options.body;
+
+	if (Object.keys(requestOptions.body as IDataObject).length === 0) {
+		delete requestOptions.body;
 	}
+
 	// Retry with exponential backoff on 429/5xx
 	let lastError: unknown;
 	for (let attempt = 0; attempt < 3; attempt++) {
 		try {
-			return await this.helpers.httpRequest.call(this, options);
+			return await this.helpers.httpRequestWithAuthentication.call(
+				this,
+				credentialName,
+				requestOptions,
+			);
 		} catch (error) {
 			lastError = error;
-			const status = (error as { statusCode?: number }).statusCode;
+			const status = (error as { statusCode?: number }).statusCode
+				|| (error as { httpCode?: number }).httpCode;
 			if (status === 429 || (status && status >= 500)) {
 				const delay = Math.pow(2, attempt) * 1000;
 				await sleep(delay);
 				continue;
 			}
-			throw new NodeApiError(this.getNode(), error as JsonObject);
+			if (error instanceof NodeApiError) {
+				throw error;
+			}
+			throw new NodeApiError(this.getNode(), error as unknown as JsonObject, {
+				message: error instanceof Error ? error.message : String(error),
+			});
 		}
 	}
-	throw new NodeApiError(this.getNode(), lastError as JsonObject);
+	throw new NodeApiError(this.getNode(), lastError as unknown as JsonObject, {
+		message: lastError instanceof Error ? lastError.message : 'Max retries exceeded',
+	});
 }
 
 export async function tombaApiRequestAllItems(
@@ -78,12 +72,10 @@ export async function tombaApiRequestAllItems(
 	propertyName: string,
 	method: IHttpRequestMethods,
 	resource: string,
-
 	body: IDataObject = {},
 	query: IDataObject = {},
 ): Promise<IDataObject[]> {
 	const returnData: IDataObject[] = [];
-
 	let responseData;
 	query.page = 0;
 	query.limit = 100;

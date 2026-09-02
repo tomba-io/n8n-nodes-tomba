@@ -17,7 +17,6 @@ import * as keysResource from './resources/keys';
 import * as accountResource from './resources/account';
 import * as flagResource from './resources/flag';
 import * as enrichmentResource from './resources/enrichment';
-import * as customApiCallResource from './resources/customApiCall';
 import {
 	domainOperations,
 	domainFields,
@@ -43,8 +42,6 @@ import {
 	flagFields,
 	enrichmentOperations,
 	enrichmentFields,
-	customApiCallOperations,
-	customApiCallFields,
 } from './descriptions';
 
 export class Tomba implements INodeType {
@@ -107,13 +104,7 @@ export class Tomba implements INodeType {
 						value: 'company',
 						description: 'Search for companies using natural language or structured filters',
 					},
-					{
-						name: 'Custom API Call',
-						value: 'customApiCall',
-						description:
-							'Make an authenticated HTTP request to any Tomba API endpoint. Tomba auth is handled automatically.',
-					},
-					{
+	{
 						name: 'Domain',
 						value: 'domain',
 						description: 'Domain search, status, location, similar, technology, autocomplete',
@@ -172,11 +163,9 @@ export class Tomba implements INodeType {
 			...accountOperations,
 			...flagOperations,
 			...enrichmentOperations,
-			...customApiCallOperations,
 
 			// Fields
 			...companyFields,
-			...customApiCallFields,
 			...domainFields,
 			...emailFields,
 			...finderFields,
@@ -210,7 +199,6 @@ export class Tomba implements INodeType {
 			account: accountResource,
 			flag: flagResource,
 			enrichment: enrichmentResource,
-			customApiCall: customApiCallResource,
 		};
 
 		for (let i = 0; i < length; i++) {
