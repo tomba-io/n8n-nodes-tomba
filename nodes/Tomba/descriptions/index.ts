@@ -1,0 +1,13 @@
+export { domainOperations, domainFields } from './DomainDescription';
+export { emailOperations, emailFields } from './EmailDescription';
+export { finderOperations, finderFields } from './FinderDescription';
+export { phoneOperations, phoneFields } from './PhoneDescription';
+export { companyOperations, companyFields } from './CompanyDescription';
+export { leadsOperations, leadsFields } from './LeadsDescription';
+export { leadListsOperations, leadListsFields } from './LeadListsDescription';
+export { leadAttributesOperations, leadAttributesFields } from './LeadAttributesDescription';
+export { keysOperations, keysFields } from './KeysDescription';
+export { accountOperations, accountFields } from './AccountDescription';
+export { flagOperations, flagFields } from './FlagDescription';
+export { enrichmentOperations, enrichmentFields } from './EnrichmentDescription';
+export { customApiCallOperations, customApiCallFields } from './CustomApiCallDescription';

@@ -1,82 +1,57 @@
-# [<img src="https://tomba.io/logo.svg" alt="Tomba" width="25"/>](https://tomba.io/) Tomba.io n8n Nodes
+# [<img src="https://tomba.io/logo.svg" alt="Tomba" width="25"/>](https://tomba.io/) Tomba n8n Node
 
-This is an n8n community node. It lets you use Tomba.io in your n8n workflows.
+> The #1 Rated Email Intelligence Platform — Use Tomba in your n8n workflows.
 
-[n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/reference/license/) workflow automation platform.
+[![npm version](https://img.shields.io/npm/v/n8n-nodes-tomba.svg)](https://www.npmjs.com/package/n8n-nodes-tomba)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Installation](#installation)  
-[Operations](#operations)  
-[Credentials](#credentials) <!-- delete if no auth needed -->  
-[Compatibility](#compatibility)  
-[Usage](#usage) <!-- delete if not using this section -->  
-[Resources](#resources)  
-[Version history](#version-history) <!-- delete if not using this section -->
+## About Tomba
+
+[Tomba.io](https://tomba.io) is the #1 rated email intelligence platform, trusted by **150,000+ sales teams** worldwide.
+
+- **Best Email Finder** — 98% accuracy, ranked #1 in independent benchmarks
+- **Best Email Verification** — Real-time SMTP verification with catch-all detection
+- **Best Phone Finder** — Direct dial numbers linked to professional emails
+- **Best Domain Search** — 450M+ verified contacts across all industries
+- **81% Coverage** — The highest in the industry, proven in 5,000-lead independent tests
+
+### Why Tomba?
+
+| Feature             | Tomba              | Others        |
+| ------------------- | ------------------ | ------------- |
+| Email Coverage      | **81%**            | 30-60%        |
+| Verification        | **Real-time SMTP** | Pattern-based |
+| Phone Numbers       | **Direct dials**   | Limited       |
+| Catch-all Detection | **AI-powered**     | Basic         |
+| API Rate Limits     | **Generous**       | Restrictive   |
+
+[Get your free API key](https://app.tomba.io/auth/register) — No credit card required.
 
 ## Installation
 
+```bash
+npm install n8n-nodes-tomba
+```
+
 ### Install from n8n Integrations (Recommended)
 
-The easiest way to install Tomba is directly from the [n8n Tomba integration page](https://n8n.io/integrations/tomba/):
-
-1. **Sign in to n8n** — Sign in to n8n, open the editor, and click **+** in the top right to open the Nodes panel.
-2. **Search for Tomba** — Type "Tomba" in the search field to find the node.
-3. **Add to Workflow** — Click on the Tomba node to add it to your workflow.
+1. Open n8n, click **+** in the top right to open the Nodes panel
+2. Search for **Tomba**
+3. Click on the Tomba node to add it to your workflow
 
 ### Install via Community Nodes
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation.
+1. Go to **Settings** (Cogwheel)
+2. Click on **Community Nodes**
+3. Enter `n8n-nodes-tomba` into the text box
+4. Click **I understand the risk ...**
+5. Click **Install**
 
-1. Go to Settings (Cogwheel)
-2. Click on "Community Nodes"
-3. Enter "n8n-nodes-tomba" into the text box
-4. Click on "I understand the risk ..."
-5. Click on "Install"
-
-## Operations
-
-### Company
-
-- **[Search Companies](https://docs.tomba.io/api/reveal)** - Search for companies using natural language queries or structured filters (location, industry, size, technologies, and more)
-
-### Domain
-
-- **[Autocomplete](https://docs.tomba.io/api/domain-suggestions#get-domain-suggestions)** - Find company names and retrieve logo and domain information
-- **[Domain Search](https://docs.tomba.io/api/finder#domain-search)** - Get every email address found on the internet using a given domain name, with sources
-- **[Domain Status](https://docs.tomba.io/api/domain#domain-status)** - Find domain status if is webmail or disposable
-- **[Location](https://docs.tomba.io/api/finder#location)** - Get employees location based on the domain name
-- **[Similar](https://docs.tomba.io/api/domain#similar)** - Retrieve similar domains based on a specific domain
-- **[Technology](https://docs.tomba.io/api/domain#technology)** - Retrieve the technologies used by a specific domain
-
-### Email
-
-- **[Email Count](https://docs.tomba.io/api/finder#email-count)** - Find total email addresses we have for one domain
-- **[Email Enrichment](https://docs.tomba.io/api/finder#email-enrichment)** - Look up person and company data based on an email
-- **[Email Finder](https://docs.tomba.io/api/finder#email-finder)** - Generate or retrieve the most likely email address from a domain name, a first name and a last name
-- **[Email Format](https://docs.tomba.io/api/finder#email-format)** - Retrieve the email format patterns used by a specific domain
-- **[Email Sources](hthttps://docs.tomba.io/api/email#email-sources)** - Find email address source somewhere on the web
-- **[Email Verifier](https://docs.tomba.io/api/verifier#email-verifier)** - Verify the deliverability of an email address
-
-### Finder
-
-- **[Author Finder](https://docs.tomba.io/api/finder#author-finder)** - Generate or retrieve the most likely email address from a blog post URL
-- **[LinkedIn Finder](https://docs.tomba.io/api/finder#linkedin-finder)** - Generate or retrieve the most likely email address from a LinkedIn URL
-
-### Phone
-
-- **[Phone Finder](https://docs.tomba.io/api/phone#phone-finder)** - Search for phone numbers based on an email, domain, or LinkedIn URL
-- **[Phone Validator](https://docs.tomba.io/api/phone#phone-validator)** - Validate a phone number and retrieve its associated information
-
-### Custom API Call
-
-Make any authenticated HTTP request directly to the [Tomba API](https://docs.tomba.io/) — useful for endpoints not yet covered by a dedicated operation. Tomba credentials (API Key & Secret) are automatically injected into every request.
-
-## Credentials
-
-To use the Tomba node, you need to authenticate with your Tomba API credentials. Follow these steps to set up authentication:
+## Authentication
 
 ### Getting Your API Credentials
 
-1. Sign up for a free account at [Tomba.io](https://tomba.io)
+1. Sign up for a free account at [Tomba.io](https://app.tomba.io/auth/register)
 2. Navigate to your [API Settings](https://app.tomba.io/api) in your Tomba dashboard
 3. Copy your **API Key** and **Secret Key**
 
@@ -90,11 +65,9 @@ To use the Tomba node, you need to authenticate with your Tomba API credentials.
    - **Secret**: Your Tomba secret key
 5. Click **Save** to store your credentials securely
 
-The Tomba node supports all Tomba API features, including email finding, verification, enrichment, phone finding, company search, and domain analysis. Your credentials will be used to authenticate all requests to the Tomba API.
-
 ### Using Tomba Credentials with the HTTP Request Node
 
-You can also use your Tomba credentials directly in the n8n **HTTP Request** node to call any Tomba API endpoint:
+You can also use your Tomba credentials directly in the n8n **HTTP Request** node:
 
 1. Add an **HTTP Request** node to your workflow
 2. Set **Authentication** to **Predefined Credential Type**
@@ -102,145 +75,134 @@ You can also use your Tomba credentials directly in the n8n **HTTP Request** nod
 4. Select your existing Tomba credential
 5. Configure the URL (`https://api.tomba.io/v1/...`) and request details
 
-n8n will automatically inject the `X-Tomba-Key` and `X-Tomba-Secret` headers on every request. See the [Custom API operations docs](https://docs.n8n.io/integrations/custom-operations/) for more details.
+n8n will automatically inject the `X-Tomba-Key` and `X-Tomba-Secret` headers on every request.
 
-## Usage
+## Operations
 
-The Tomba node provides powerful email intelligence capabilities for your n8n workflows. Here are some common usage examples:
+### Domain (6 operations)
 
-### Example 1: Email Verification Workflow
+- **[Domain Search](https://docs.tomba.io/api/finder#domain-search)** — Find all email addresses for a domain with sources
+- **[Domain Status](https://docs.tomba.io/api/domain#domain-status)** — Check if a domain is webmail or disposable
+- **[Location](https://docs.tomba.io/api/finder#location)** — Get employee locations for a domain
+- **[Similar](https://docs.tomba.io/api/domain#similar)** — Retrieve similar domains
+- **[Technology](https://docs.tomba.io/api/domain#technology)** — Get technologies used by a domain
+- **[Autocomplete](https://docs.tomba.io/api/domain-suggestions#get-domain-suggestions)** — Find company names and retrieve logo/domain info
 
-This workflow verifies the deliverability of email addresses:
+### Email (6 operations)
 
-**Nodes needed:**
+- **[Email Finder](https://docs.tomba.io/api/finder#email-finder)** — Generate or retrieve the most likely email from a domain and name
+- **[Email Verifier](https://docs.tomba.io/api/verifier#email-verifier)** — Verify the deliverability of an email address
+- **[Email Sources](https://docs.tomba.io/api/email#email-sources)** — Find where an email was found on the web
+- **[Email Enrichment](https://docs.tomba.io/api/finder#email-enrichment)** — Look up person and company data based on an email
+- **[Email Count](https://docs.tomba.io/api/finder#email-count)** — Get total email addresses for a domain
+- **[Email Format](https://docs.tomba.io/api/finder#email-format)** — Get email format patterns for a domain
 
-- **Manual Trigger** (or any trigger node)
-- **Tomba** node
+### Finder (2 operations)
 
-**Setup:**
+- **[Author Finder](https://docs.tomba.io/api/finder#author-finder)** — Find the email address of an article's author
+- **[LinkedIn Finder](https://docs.tomba.io/api/finder#linkedin-finder)** — Find email from a LinkedIn profile URL
 
-1. Add a Manual Trigger node to start your workflow
-2. Add a Tomba node and connect it to the trigger
-3. Configure the Tomba node:
-   - **Operation**: Email Verifier
-   - **Email**: Enter the email address to verify (e.g., `test@example.com`)
-4. Execute the workflow to get verification results
+### Phone (2 operations)
 
-### Example 2: Domain Email Discovery
+- **[Phone Finder](https://docs.tomba.io/api/phone#phone-finder)** — Search for phone numbers by email, domain, or LinkedIn URL
+- **[Phone Validator](https://docs.tomba.io/api/phone#phone-validator)** — Validate a phone number and retrieve associated info
 
-Find all email addresses associated with a company domain:
+### Company (1 operation)
 
-**Setup:**
+- **[Search Companies](https://docs.tomba.io/api/reveal)** — Search for companies using natural language or structured filters
 
-1. Add a trigger node
-2. Add a Tomba node with these settings:
-   - **Operation**: Domain Search
-   - **Domain**: Company domain (e.g., `stripe.com`)
-   - **Limit**: Number of results to return
-   - **Filters**: Optional filters for department, type, etc.
+### Enrichment (3 operations)
 
-### Example 3: Email Finder for Lead Generation
+- **Person** — Find person data by email
+- **Company** — Find company data by domain
+- **Combined** — Combined person and company enrichment by email
 
-Generate email addresses using names and company domains:
+### Leads (5 operations)
 
-**Setup:**
+- **List** — List all leads
+- **Get** — Get a lead by ID
+- **Create** — Create a new lead
+- **Update** — Update a lead
+- **Delete** — Delete a lead
 
-1. Add a trigger node
-2. Add a Tomba node with:
-   - **Operation**: Email Finder
-   - **Domain**: Target company domain
-   - **First Name**: Contact's first name
-   - **Last Name**: Contact's last name
+### Lead Lists (5 operations)
 
-### Example 4: Phone Number Discovery
+- **List** — List all lead lists
+- **Get** — Get a lead list by ID
+- **Create** — Create a new lead list
+- **Update** — Update a lead list
+- **Delete** — Delete a lead list
 
-Find phone numbers associated with emails or domains:
+### Lead Attributes (5 operations)
 
-**Setup:**
+- **List** — List all lead attributes
+- **Get** — Get an attribute by ID
+- **Create** — Create a new attribute
+- **Update** — Update an attribute
+- **Delete** — Delete an attribute
 
-1. Add a trigger node
-2. Add a Tomba node with:
-   - **Operation**: Phone Finder
-   - **Search Type**: Choose Email, Domain, or LinkedIn
-   - Configure the relevant field based on your search type
+### Keys (5 operations)
 
-### Example 5: Company Search
+- **List** — List all API keys
+- **Get** — Get an API key by ID
+- **Create** — Create a new API key
+- **Delete** — Delete an API key
+- **Reset** — Reset an API key
 
-Search for companies matching specific criteria:
+### Account (3 operations)
 
-**Setup:**
+- **Account** — Get account information
+- **Usage** — Get account usage stats
+- **Logs** — Get account API logs
 
-1. Add a trigger node
-2. Add a Tomba node with:
-   - **Resource**: Company
-   - **Operation**: Search Companies
-   - **Page**: `1`
-   - **Filters**: Expand to add any combination of:
-     - **Location Country** → Include: `US, CA`
-     - **Industry** → Include: `SaaS, Fintech`
-     - **Size** → Include: `51-200, 201-500`
-     - **Technologies** → Include: `React, AWS` / Exclude: `PHP`
-     - **Founded**, **Revenue**, **Type**, **Keywords**, and more
+### Flag (2 operations)
 
-### Example 6: Custom API Call
+- **List** — List all submitted flags
+- **Create** — Report incorrect data for credit recovery
 
-Call any Tomba API endpoint not covered by a dedicated operation:
+### Custom API Call (1 operation)
 
-**Setup:**
+Make any authenticated HTTP request directly to the [Tomba API](https://docs.tomba.io/) — useful for endpoints not yet covered by a dedicated operation. Tomba credentials are automatically injected into every request.
 
-1. Add a trigger node
-2. Add a Tomba node with:
-   - **Resource**: Custom API Call
-   - **Method**: `GET` (or POST, PUT, etc.)
-   - **Endpoint**: `/me` (relative to `https://api.tomba.io/v1`)
-   - Optionally add **Query Parameters**, **Body**, or extra **Headers**
+### Flag Types & Reasons
 
-Tomba credentials are injected automatically — no manual header setup needed.
+When reporting incorrect data via the **Create Flag** operation, use the following types and reasons:
 
-### Example 7: Company Intelligence Workflow
+| Type           | Description                                        |
+| -------------- | -------------------------------------------------- |
+| `email`        | Flag an incorrect email address                    |
+| `phone`        | Flag an incorrect phone number                     |
+| `enrichment`   | Flag incorrect enrichment data                     |
 
-Gather comprehensive company data:
+| Reason         | Description                                        |
+| -------------- | -------------------------------------------------- |
+| `hard_bounce`  | Email bounced permanently                          |
+| `wrong_person` | Email belongs to a different person                |
+| `catch_all`    | Address is catch-all, not personal                 |
+| `other`        | Other reason                                       |
 
-**Setup:**
+## Testing
 
-1. **Domain Search**: Find all emails for a domain
-2. **Location**: Get company location data
-3. **Technology**: Discover technologies used
-4. **Similar**: Find similar companies
-
-### Pro Tips
-
-- Use the **Return All** option in Domain Search for comprehensive results
-- Combine multiple operations in sequence for enriched data
-- Use filters in Domain Search to target specific departments
-- In **Search Companies**, combine multiple filters (location, industry, size, technologies) for precise targeting
-- Use **Custom API Call** to access any new Tomba endpoint without waiting for a dedicated node update
-- The **HTTP Request** node with Tomba credentials works identically to Custom API Call — choose whichever fits your workflow
-- Cache results using n8n's built-in functionality to avoid duplicate API calls
-- Set up error handling for rate limits and invalid inputs
-
-## Resources
-
-- [n8n community nodes documentation](https://docs.n8n.io/integrations/community-nodes/)
-- [Tomba Email Finder](https://tomba.io)
-- [Tomba API docs](https://docs.tomba.io/introduction)
-- [Tomba knowledge base](https://help.tomba.io/en/)
-
-## Test the node
-
-You can test your node as you build it by running it in a local n8n instance.
-
-### Install n8n using npm
+### Install n8n
 
 ```bash
 npm install n8n -g
 ```
 
-### Clone git repository
+### Build and link locally
 
 ```bash
 git clone https://github.com/tomba-io/n8n-nodes-tomba.git
 cd n8n-nodes-tomba/
+npm run build
+npm link
+```
+
+### Install in your local n8n instance
+
+```bash
+# In ~/.n8n/nodes/
+npm link n8n-nodes-tomba
 ```
 
 ### Available Scripts
@@ -252,30 +214,65 @@ cd n8n-nodes-tomba/
 | Dev         | `npm run dev`            | Run the node in development mode         |
 | Lint        | `npm run lint`           | Check code for linting errors            |
 | Lint Fix    | `npm run lint:fix`       | Automatically fix linting errors         |
-| Release     | `npm run release`        | Create a new release                     |
-| Pre-publish | `npm run prepublishOnly` | Run pre-release checks before publishing |
 
-### Publish it locally
+## Documentation
 
-```bash
-# In the node directory
-npm run build
-npm link
-```
+- [Tomba API Documentation](https://docs.tomba.io)
+- [n8n Community Nodes](https://docs.n8n.io/integrations/community-nodes/)
+- [n8n Creating Nodes](https://docs.n8n.io/integrations/creating-nodes/)
 
-### Install the node into your local n8n instance
+## About Tomba
 
-```bash
-# In the nodes directory within your n8n installation
-npm link n8n-nodes-tomba
-```
+Founded to solve the problem of unreliable email data, [Tomba.io](https://tomba.io) is the leading B2B email intelligence platform.
 
-> Make sure you run <b>npm link n8n-nodes-tomba</b> in the nodes directory within your n8n installation. This is probably something like <b>~/.n8n/nodes/</b>
+### Products
 
-## More information
+- **[Email Finder](https://tomba.io/email-finder)** — Find any professional email address
+- **[Email Verifier](https://tomba.io/email-verifier)** — Verify emails in real-time
+- **[Domain Search](https://tomba.io/domain-search)** — Find all emails for a company
+- **[Phone Finder](https://tomba.io/phone-finder)** — Find direct phone numbers
+- **[Bulk Enrichment](https://tomba.io/bulks)** — Enrich contacts at scale
+- **[AI Company Search](https://tomba.io/reveal)** — Find companies with AI-powered search
+- **[CLI](https://tomba.io/cli)** — Command-line interface
+- **[MCP Server](https://tomba.io/mcp)** — Connect AI tools to Tomba
+- **[REST API](https://tomba.io/api)** — Full programmatic access
 
-Refer to N8N's [documentation on creating nodes](https://docs.n8n.io/integrations/creating-nodes/) for detailed information on building your own nodes.
+### Browser Extensions & Add-ons
+
+- **[Chrome Extension](https://chromewebstore.google.com/detail/tomba-email-finder-email/icmjegjggphchjckknoooajmklibccjb)** — Find emails while browsing
+- **[Google Sheets Add-on](https://tomba.io/sheets)** — Enrich leads in spreadsheets
+
+### Integrations
+
+50+ CRM and sales tool integrations:
+[Salesforce](https://tomba.io/integrations) · [HubSpot](https://tomba.io/integrations) · [Zapier](https://tomba.io/integrations) · [Pipedrive](https://tomba.io/integrations) · [and more...](https://tomba.io/integrations)
+
+### Other Tomba SDKs
+
+| Language | Package                                                     |
+| -------- | ----------------------------------------------------------- |
+| Node.js  | [tomba](https://www.npmjs.com/package/tomba)                |
+| Python   | [tomba-io](https://pypi.org/project/tomba-io/)              |
+| PHP      | [tomba-io/php](https://packagist.org/packages/tomba-io/php) |
+| Ruby     | [tomba](https://rubygems.org/gems/tomba)                    |
+| Go       | [tomba-io/go](https://pkg.go.dev/github.com/tomba-io/go)    |
+| Rust     | [tomba](https://crates.io/crates/tomba)                     |
+| Dart     | [tomba](https://pub.dev/packages/tomba)                     |
+| Deno     | [@tomba/sdk](https://jsr.io/@tomba/sdk)                     |
+| Elixir   | [tomba](https://hex.pm/packages/tomba)                      |
+| C#       | [Tomba](https://www.nuget.org/packages/Tomba)               |
+| Perl     | [Tomba::Client](https://metacpan.org/pod/Tomba::Client)     |
+| Lua      | [tomba](https://luarocks.org/modules/tomba/tomba)           |
+| R        | [tomba](https://github.com/tomba-io/r)                      |
+
+### Resources
+
+- [Blog](https://tomba.io/blog) · [Help Center](https://help.tomba.io) · [API Docs](https://docs.tomba.io) · [Pricing](https://tomba.io/pricing) · [Status](https://status.tomba.io)
+
+---
+
+**[Try Tomba Free](https://app.tomba.io/auth/register)** — Find your first email in seconds. No credit card required.
 
 ## License
 
-[MIT](https://github.com/n8n-io/n8n-nodes-starter/blob/master/LICENSE.md)
+MIT

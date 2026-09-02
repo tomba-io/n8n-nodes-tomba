@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-tomba",
-	"version": "0.1.5",
+	"version": "1.1.0",
 	"description": "N8n nodes for Tomba Email Finder & Email Verifier",
 	"keywords": [
 		"n8n-community-node-package",
@@ -27,7 +27,9 @@
 		"lint": "n8n-node lint",
 		"lint:fix": "n8n-node lint --fix",
 		"release": "n8n-node release",
-		"prepublishOnly": "n8n-node prerelease"
+		"prepublishOnly": "n8n-node prerelease",
+		"test": "jest",
+		"test:watch": "jest --watch"
 	},
 	"files": [
 		"dist"
@@ -35,7 +37,8 @@
 	"n8n": {
 		"n8nNodesApiVersion": 1,
 		"credentials": [
-			"dist/credentials/TombaApi.credentials.js"
+			"dist/credentials/TombaApi.credentials.js",
+			"dist/credentials/TombaOAuth2Api.credentials.js"
 		],
 		"nodes": [
 			"dist/nodes/Tomba/Tomba.node.js"
@@ -43,10 +46,14 @@
 	},
 	"devDependencies": {
 		"@n8n/node-cli": "*",
+		"@types/jest": "^30.0.0",
 		"eslint": "9.32.0",
+		"jest": "^30.5.1",
+		"picomatch": "^4.0.7",
 		"prettier": "3.6.2",
-		"release-it": "^19.0.4",
-		"typescript": "5.9.2"
+		"release-it": "20.2.0",
+		"ts-jest": "^29.4.12",
+		"typescript": "5.9.3"
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"
