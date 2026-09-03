@@ -54,9 +54,6 @@ export async function tombaApiRequest(
 				await sleep(delay);
 				continue;
 			}
-			if (error instanceof NodeApiError) {
-				throw error;
-			}
 			throw new NodeApiError(this.getNode(), error as unknown as JsonObject, {
 				message: error instanceof Error ? error.message : String(error),
 			});

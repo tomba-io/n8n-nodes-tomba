@@ -1,4 +1,5 @@
 import type { IExecuteFunctions, IDataObject, IHttpRequestMethods } from 'n8n-workflow';
+import { NodeOperationError } from 'n8n-workflow';
 
 export async function execute(
 	this: IExecuteFunctions,
@@ -51,7 +52,7 @@ export async function execute(
 				try {
 					body = JSON.parse(rawBody);
 				} catch {
-					throw new Error(`Invalid JSON in request body: ${rawBody.substring(0, 100)}`);
+					throw new NodeOperationError(this.getNode(), `Invalid JSON in request body: ${rawBody.substring(0, 100)}`);
 				}
 			} else {
 				body = rawBody;

@@ -4,6 +4,9 @@ import {
 	INodeExecutionData,
 	INodeType,
 	INodeTypeDescription,
+	NodeConnectionTypes,
+	NodeApiError,
+	JsonObject,
 } from 'n8n-workflow';
 import * as domainResource from './resources/domain';
 import * as emailResource from './resources/email';
@@ -57,8 +60,8 @@ export class Tomba implements INodeType {
 		defaults: {
 			name: 'Tomba',
 		},
-		inputs: ['main'],
-		outputs: ['main'],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		credentials: [
 			{
 				name: 'tombaOAuth2Api',
@@ -233,7 +236,7 @@ export class Tomba implements INodeType {
 					});
 					continue;
 				}
-				throw error;
+				throw new NodeApiError(this.getNode(), error as JsonObject);
 			}
 		}
 		return [returnData];
